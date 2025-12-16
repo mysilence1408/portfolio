@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black selection:bg-[#D91656] selection:text-black;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white rounded-full;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  .row_reverse:nth-child(2n) {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  .modalScrollBar::-webkit-scrollbar {
+    width: 7px;
+  }
+  .modalScrollBar::-webkit-scrollbar-thumb {
+    @apply bg-[#fff] rounded-none;
+  }
+  .modalScrollBar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  @media (min-width: 1024px) {
+    .hover-underline-animation {
+      display: inline-block;
+      position: relative;
+    }
+  }
+  .scienceVolumeBtn {
+    background-image: linear-gradient(to top, #1a2ffc 50%, #1a2ffc 50%),
+      linear-gradient(to top, #1a2ffc 50%, transparent 50%);
+    -webkit-background-clip: text, padding-box;
+    background-clip: text, padding-box;
+    -webkit-text-fill-color: transparent;
+    background-size: 100% 200%;
+    background-position: top;
+    transition: 0.3s ease-in-out;
+  }
+
+  .scienceVolumeBtn:hover {
+    background-position: bottom;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
